@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedStop - Controle de PCR</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased">
+
+<header class="sticky top-0 bg-white shadow-md p-4 z-10 border-b border-blue-100">
+  <div class="flex justify-between items-center max-w-md mx-auto">
+
+    <div class="text-center">
+      <p class="text-xs text-blue-400 uppercase font-bold">Ciclo RCP</p>
+      <div id="rcp-timer" class="text-3xl font-mono font-bold text-blue-600">
+        02:00
+      </div>
+    </div>
+
+    <div class="h-10 w-px bg-blue-100"></div>
+
+    <div class="text-center">
+      <p class="text-xs text-blue-400 uppercase font-bold">Total</p>
+      <div id="total-timer" class="text-3xl font-mono font-bold text-gray-800">
+        00:00
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- MÉDICO -->
+<div class="max-w-md mx-auto p-3">
+  <div class="bg-white p-3 rounded-xl shadow flex justify-between items-center">
+    <div>
+      <p class="text-xs text-gray-400">Médico responsável</p>
+      <p id="doctor-name" class="font-bold text-blue-700">Não definido</p>
+    </div>
+
+    <button onclick="changeDoctor()" 
+      class="bg-blue-500 text-white px-3 py-2 rounded-lg text-sm">
+      Trocar
+    </button>
+  </div>
+</div>
+
+<main class="max-w-md mx-auto p-4 pb-32">
+
+  <section class="grid grid-cols-2 gap-3 mb-6">
+
+    <button onclick="startRCP()"
+      class="col-span-2 bg-blue-500 text-white py-4 rounded-xl font-bold shadow active:bg-blue-600">
+      REINICIAR CICLO RCP
+    </button>
+
+    <button onclick="logEvent('Adrenalina 1mg')"
+      class="bg-white border-2 border-blue-400 text-blue-600 py-3 rounded-xl font-semibold">
+      Adrenalina
+    </button>
+
+    <button onclick="logShock()"
+      class="bg-white border-2 border-orange-400 text-orange-600 py-3 rounded-xl font-semibold">
+      Choque
+    </button>
+
+    <button onclick="logEvent('Amiodarona 300mg')"
+      class="bg-white border-2 border-blue-700 text-blue-800 py-3 rounded-xl font-semibold text-sm">
+      Amiodarona
+    </button>
+
+    <button onclick="logEvent('ROSC - Retorno Circulação')"
+      class="bg-blue-100 border-2 border-blue-500 text-blue-700 py-3 rounded-xl font-semibold">
+      RCE
+    </button>
+
+  </section>
+
+  <section>
+    <h3 class="text-sm font-bold text-gray-400 uppercase mb-3">
+      Linha do Tempo
+    </h3>
+    <div id="timeline" class="space-y-3"></div>
+  </section>
+
+</main>
+
+<footer class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200">
+  <div class="max-w-md mx-auto">
+    <button onclick="exportToFirebase()"
+      class="w-full bg-blue-700 text-white py-3 rounded-lg font-medium">
+      Finalizar e Salvar Relatório
+    </button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

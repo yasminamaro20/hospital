@@ -1,0 +1,12 @@
+{
+  "name": "MedStop PCR",
+  "short_name": "MedStop",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#e6f4ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
